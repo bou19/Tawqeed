@@ -1,0 +1,5 @@
+{
+  "name": "WRS",
+  "description": "An advanced tool that leverages the Gemini API with Google Search grounding to provide up-to-date, verifiable answers to user queries. Enter a question to receive a synthesized summary and a list of web sources.",
+  "requestFramePermissions": []
+}
