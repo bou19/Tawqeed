@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستقصٍ - المنصة البحثية المتكاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --primary-light: #e8f0fe;
+            --secondary-color: #f8f9fa;
+            --text-color: #202124;
+            --light-text: #5f6368;
+            --border-color: #dadce0;
+            --accent-color: #4e89e8;
+            --hover-color: #1967d2;
+            --gradient-start: #1a73e8;
+            --gradient-end: #4e89e8;
+            --success-color: #34a853;
+            --warning-color: #f9ab00;
+            --dark-bg: #202124;
+            --dark-text: #e8eaed;
+            --dark-secondary: #2d3748;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Cairo', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eaed 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        body.dark-mode {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+            color: var(--dark-text);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            opacity: 0.2;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            font-size: 42px;
+            font-weight: bold;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-color);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        body.dark-mode .btn-primary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        body.dark-mode .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        body.dark-mode .search-section {
+            background: var(--dark-bg);
+        }
+        
+        .search-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .search-box {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode .search-box {
+            background: var(--dark-secondary);
+            border-color: #4a5568;
+        }
+        
+        .search-box:focus-within {
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 20px rgba(26, 115, 232, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            font-size: 18px;
+            outline: none;
+            background: transparent;
+        }
+        
+        body.dark-mode .search-input {
+            color: var(--dark-text);
+        }
+        
+        .search-button {
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            padding: 0 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .search-button:hover {
+            background: var(--hover-color);
+        }
+        
+        .search-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: space-between;
+        }
+        
+        .search-options {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-option-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            box-shadow: 0 2px 8px rgba(26, 115, 232, 0.15);
+        }
+        
+        .search-option-btn:hover, .search-option-btn.active {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
+        }
+        
+        body.dark-mode .search-option-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--dark-text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        body.dark-mode .search-option-btn:hover, 
+        body.dark-mode .search-option-btn.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .search-tips {
+            font-size: 14px;
+            color: var(--light-text);
+        }
+        
+        body.dark-mode .search-tips {
+            color: #a0aec0;
+        }
+        
+        /* Database Selector */
+        .database-selector {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .database-btn {
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .database-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        body.dark-mode .database-btn {
+            background: #4a5568;
+            border-color: #718096;
+            color: var(--dark-text);
+        }
+        
+        body.dark-mode .database-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Filters Panel */
+        .filters-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        body.dark-mode .filters-panel {
+            background: var(--dark-secondary);
+        }
+        
+        .filters-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group label {
+            font-weight: 500;
+            min-width: 100px;
+        }
+        
+        .filter-group select, .filter-group input {
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: white;
+        }
+        
+        body.dark-mode .filter-group select, 
+        body.dark-mode .filter-group input {
+            background: #4a5568;
+            border-color: #718096;
+            color: var(--dark-text);
+        }
+        
+        /* Advanced Search Panel */
+        .advanced-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        body.dark-mode .advanced-panel {
+            background: var(--dark-secondary);
+        }
+        
+        .advanced-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .advanced-group {
+            margin-bottom: 20px;
+        }
+        
+        .advanced-group h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            font-size: 16px;
+        }
+        
+        .advanced-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .advanced-option {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .advanced-option label {
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        /* Results Section */
+        .results-section {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        body.dark-mode .results-section {
+            background: var(--dark-bg);
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--secondary-color);
+        }
+        
+        body.dark-mode .results-header {
+            background: var(--dark-secondary);
+            border-color: #4a5568;
+        }
+        
+        .results-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--light-text);
+        }
+        
+        body.dark-mode .results-stats {
+            color: #a0aec0;
+        }
+        
+        .results-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .results-list {
+            max-height: 600px;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .result-item {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: var(--secondary-color);
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        body.dark-mode .result-item {
+            background: var(--dark-secondary);
+        }
+        
+        .result-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .result-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .result-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: var(--light-text);
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        body.dark-mode .result-meta {
+            color: #a0aec0;
+        }
+        
+        .result-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .action-btn {
+            padding: 5px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+        
+        .action-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-color);
+        }
+        
+        body.dark-mode .action-btn {
+            background: #4a5568;
+            border-color: #718096;
+            color: var(--dark-text);
+        }
+        
+        body.dark-mode .action-btn:hover {
+            background: #5a6578;
+        }
+        
+        /* Database Info */
+        .database-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            font-size: 14px;
+            color: var(--light-text);
+        }
+        
+        .database-logo {
+            font-size: 16px;
+        }
+        
+        /* Loading and Status */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: var(--primary-color);
+        }
+        
+        .search-status {
+            text-align: center;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .search-status.success {
+            background: #e6f4ea;
+            color: var(--success-color);
+            border: 1px solid #34a853;
+        }
+        
+        .search-status.error {
+            background: #fce8e6;
+            color: #d93025;
+            border: 1px solid #d93025;
+        }
+        
+        .search-status.info {
+            background: #e8f0fe;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        
+        body.dark-mode .search-status.success {
+            background: #1e3a2a;
+            color: #68d391;
+            border-color: #38a169;
+        }
+        
+        body.dark-mode .search-status.error {
+            background: #3c2a2a;
+            color: #fc8181;
+            border-color: #e53e3e;
+        }
+        
+        body.dark-mode .search-status.info {
+            background: #1e2a3a;
+            color: #90cdf4;
+            border-color: #4299e1;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background-color: #e0e0e0;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        body.dark-mode .progress-bar {
+            background-color: #4a5568;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        /* Search Suggestions */
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            background: white;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            display: none;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        body.dark-mode .search-suggestions {
+            background: var(--dark-secondary);
+            border: 1px solid #4a5568;
+        }
+        
+        .suggestion-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s;
+        }
+        
+        .suggestion-item:hover {
+            background-color: var(--primary-light);
+        }
+        
+        body.dark-mode .suggestion-item:hover {
+            background-color: #3c4658;
+        }
+        
+        /* Analytics Panel */
+        .analytics-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        body.dark-mode .analytics-panel {
+            background: var(--dark-secondary);
+        }
+        
+        .analytics-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .analytics-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .analytics-section {
+            margin-bottom: 25px;
+        }
+        
+        .analytics-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .popular-searches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .popular-search-item {
+            background: var(--primary-light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--primary-color);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: var(--secondary-color);
+            border-radius: 10px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--light-text);
+        }
+        
+        .relevance-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .relevance-high { background: #34a853; color: white; }
+        .relevance-medium { background: #f9ab00; color: white; }
+        .relevance-low { background: #ea4335; color: white; }
+        
+        /* Auth Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 450px;
+            overflow: hidden;
+        }
+        
+        body.dark-mode .modal {
+            background: var(--dark-bg);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: white;
+        }
+        
+        body.dark-mode .form-group input {
+            background: #4a5568;
+            border-color: #718096;
+            color: var(--dark-text);
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Collaboration Panel */
+        .collaboration-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        body.dark-mode .collaboration-panel {
+            background: var(--dark-secondary);
+        }
+        
+        .collaboration-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .collaboration-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .groups-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .group-item {
+            padding: 15px;
+            background: var(--secondary-color);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        body.dark-mode .group-item {
+            background: #4a5568;
+        }
+        
+        /* AI Suggestions */
+        .ai-suggestions {
+            background: #e8f5e8;
+            border: 1px solid #34a853;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        body.dark-mode .ai-suggestions {
+            background: #1e3a2a;
+            border-color: #38a169;
+        }
+        
+        .search-insights {
+            background: var(--primary-light);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-right: 4px solid var(--primary-color);
+        }
+        
+        .personalization-badge {
+            display: inline-block;
+            background: #f9ab00;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            margin-right: 5px;
+        }
+        
+        /* Visualizations */
+        .visualization-container {
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        body.dark-mode .visualization-container {
+            background: var(--dark-secondary);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .pulse { animation: pulse 1.5s infinite; }
+        .rotate { animation: rotate 1s linear infinite; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .user-actions {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .auth-buttons {
+                justify-content: center;
+            }
+            
+            .search-features {
+                flex-direction: column;
+            }
+            
+            .search-options {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .database-selector {
+                justify-content: center;
+            }
+            
+            .results-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .advanced-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <div class="logo">مستقصٍ</div>
+                <div class="user-actions">
+                    <div class="auth-buttons">
+                        <button class="btn btn-secondary" id="signupBtn">
+                            <i class="fas fa-user-plus"></i> فتح حساب
+                        </button>
+                        <button class="btn btn-secondary" id="loginBtn">
+                            <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                        </button>
+                    </div>
+                    <button class="btn btn-primary" id="themeToggle">
+                        <i class="fas fa-moon"></i> الوضع الليلي
+                    </button>
+                </div>
+            </div>
+            
+            <div class="search-section">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="searchInput" placeholder="ابحث في الأوراق العلمية والمجلات...">
+                        <button type="submit" class="search-button" id="searchButton">
+                            <i class="fas fa-search"></i> بحث
+                        </button>
+                    </div>
+                    
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                    
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    
+                    <div class="database-selector">
+                        <button class="database-btn active" data-database="crossref">
+                            <i class="fas fa-database"></i> Crossref
+                        </button>
+                        <button class="database-btn" data-database="arxiv">
+                            <i class="fas fa-atom"></i> arXiv
+                        </button>
+                        <button class="database-btn" data-database="pubmed">
+                            <i class="fas fa-stethoscope"></i> PubMed
+                        </button>
+                        <button class="database-btn" data-database="doaj">
+                            <i class="fas fa-book-open"></i> DOAJ
+                        </button>
+                    </div>
+                    
+                    <div class="search-features">
+                        <div class="search-options">
+                            <button class="search-option-btn" id="advancedSearchBtn">
+                                <i class="fas fa-cog"></i> متقدم
+                            </button>
+                            <button class="search-option-btn" id="filtersToggle">
+                                <i class="fas fa-filter"></i> تصفية
+                            </button>
+                            <button class="search-option-btn" id="analyticsBtn">
+                                <i class="fas fa-chart-bar"></i> إحصائيات
+                            </button>
+                            <button class="search-option-btn" id="collaborationBtn">
+                                <i class="fas fa-users"></i> مجموعات
+                            </button>
+                            <button class="search-option-btn" id="saveSearchBtn">
+                                <i class="fas fa-save"></i> حفظ البحث
+                            </button>
+                        </div>
+                        <div class="search-tips">
+                            جرب: "machine learning healthcare" أو "الذكاء الاصطناعي في الطب"
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filters Panel -->
+                <div class="filters-panel" id="filtersPanel">
+                    <div class="filter-group">
+                        <label>فرز حسب:</label>
+                        <select id="sortBy">
+                            <option value="relevance">الأكثر صلة</option>
+                            <option value="newest">الأحدث</option>
+                            <option value="oldest">الأقدم</option>
+                            <option value="citations">الأكثر اقتباساً</option>
+                        </select>
+                        
+                        <label>النطاق الزمني:</label>
+                        <select id="timeRange">
+                            <option value="all">أي وقت</option>
+                            <option value="year">السنة الماضية</option>
+                            <option value="3years">3 سنوات</option>
+                            <option value="5years">5 سنوات</option>
+                        </select>
+                        
+                        <label>نوع المحتوى:</label>
+                        <select id="contentType">
+                            <option value="all">الكل</option>
+                            <option value="article">مقالات</option>
+                            <option value="conference">أوراق المؤتمرات</option>
+                            <option value="review">مراجعات</option>
+                            <option value="thesis">أطروحات</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Advanced Search Panel -->
+                <div class="advanced-panel" id="advancedPanel">
+                    <div class="advanced-group">
+                        <h3>خيارات البحث المتقدم</h3>
+                        <div class="advanced-options">
+                            <div class="advanced-option">
+                                <label for="authorSearch">البحث بالمؤلف:</label>
+                                <input type="text" id="authorSearch" placeholder="اسم المؤلف">
+                            </div>
+                            <div class="advanced-option">
+                                <label for="journalSearch">البحث بالمجلة:</label>
+                                <input type="text" id="journalSearch" placeholder="اسم المجلة">
+                            </div>
+                            <div class="advanced-option">
+                                <label for="yearFrom">من سنة:</label>
+                                <input type="number" id="yearFrom" placeholder="سنة البداية" min="1900" max="2023">
+                            </div>
+                            <div class="advanced-option">
+                                <label for="yearTo">إلى سنة:</label>
+                                <input type="number" id="yearTo" placeholder="سنة النهاية" min="1900" max="2023">
+                            </div>
+                            <div class="advanced-option">
+                                <label for="languageSelect">اللغة:</label>
+                                <select id="languageSelect">
+                                    <option value="all">جميع اللغات</option>
+                                    <option value="ar">العربية</option>
+                                    <option value="en">الإنجليزية</option>
+                                    <option value="fr">الفرنسية</option>
+                                    <option value="de">الألمانية</option>
+                                    <option value="es">الإسبانية</option>
+                                </select>
+                            </div>
+                            <div class="advanced-option">
+                                <label for="accessType">نوع الوصول:</label>
+                                <select id="accessType">
+                                    <option value="all">جميع الأنواع</option>
+                                    <option value="open">مفتوح المصدر</option>
+                                    <option value="subscription">يتطلب اشتراك</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <button class="btn btn-primary" id="applyAdvancedBtn">
+                            <i class="fas fa-check"></i> تطبيق البحث المتقدم
+                        </button>
+                        <button class="btn" id="resetAdvancedBtn" style="background: #f1f3f4; color: #5f6368;">
+                            <i class="fas fa-undo"></i> إعادة تعيين
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Analytics Panel -->
+                <div class="analytics-panel" id="analyticsPanel">
+                    <div class="analytics-header">
+                        <h3><i class="fas fa-chart-bar"></i> إحصائيات البحث</h3>
+                        <button class="btn btn-primary" id="closeAnalytics">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="analytics-content">
+                        <div class="analytics-section">
+                            <h4>عمليات البحث الشائعة</h4>
+                            <div id="popularSearches" class="popular-searches"></div>
+                        </div>
+                        <div class="analytics-section">
+                            <h4>أداء قواعد البيانات</h4>
+                            <div id="databasePerformance" class="database-performance"></div>
+                        </div>
+                        <div class="analytics-section">
+                            <h4>إحصائيات البحث</h4>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="totalSearches">0</div>
+                                    <div class="stat-label">إجمالي عمليات البحث</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="avgSearchTime">0.0s</div>
+                                    <div class="stat-label">متوسط وقت البحث</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="successRate">100%</div>
+                                    <div class="stat-label">معدل النجاح</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collaboration Panel -->
+                <div class="collaboration-panel" id="collaborationPanel">
+                    <div class="collaboration-header">
+                        <h3><i class="fas fa-users"></i> المجموعات البحثية</h3>
+                        <button class="btn btn-primary" id="closeCollaboration">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="collaboration-content">
+                        <div class="collaboration-section">
+                            <button class="btn btn-primary" id="createGroupBtn">
+                                <i class="fas fa-plus"></i> إنشاء مجموعة جديدة
+                            </button>
+                        </div>
+                        <div class="groups-list" id="groupsList">
+                            <!-- سيتم تعبئتها بالبيانات -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="search-status" id="searchStatus"></div>
+                
+                <div class="loading" id="loading">
+                    <div style="font-size: 32px; margin-bottom: 15px;" class="rotate">⟳</div>
+                    <div>جاري البحث في قواعد البيانات العلمية...</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection">
+            <div class="results-header">
+                <div class="results-stats">
+                    <span id="resultsCount">0 نتيجة</span>
+                    <span id="searchTime">وقت البحث: 0.0 ثانية</span>
+                    <div class="database-info">
+                        <span class="database-logo" id="currentDatabaseLogo">📚</span>
+                        <span id="currentDatabaseName">Crossref</span>
+                    </div>
+                </div>
+                <div class="results-actions">
+                    <button class="btn btn-primary" id="exportResults">
+                        <i class="fas fa-download"></i> تصدير
+                    </button>
+                    <button class="btn btn-primary" id="saveResults">
+                        <i class="fas fa-bookmark"></i> حفظ النتائج
+                    </button>
+                </div>
+            </div>
+            <div class="results-list" id="resultsList">
+                <!-- Results will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modals -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>تسجيل الدخول</h3>
+                <button class="btn btn-primary" id="closeLoginModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="loginEmail">البريد الإلكتروني</label>
+                    <input type="email" id="loginEmail" placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">كلمة المرور</label>
+                    <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="cancelLogin" style="background: #f1f3f4; color: #5f6368;">إلغاء</button>
+                <button class="btn btn-primary" id="submitLogin">تسجيل الدخول</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>فتح حساب جديد</h3>
+                <button class="btn btn-primary" id="closeSignupModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="signupName">الاسم الكامل</label>
+                    <input type="text" id="signupName" placeholder="أدخل اسمك الكامل">
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">البريد الإلكتروني</label>
+                    <input type="email" id="signupEmail" placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">كلمة المرور</label>
+                    <input type="password" id="signupPassword" placeholder="أنشئ كلمة مرور قوية">
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">تأكيد كلمة المرور</label>
+                    <input type="password" id="signupConfirmPassword" placeholder="أعد إدخال كلمة المرور">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="cancelSignup" style="background: #f1f3f4; color: #5f6368;">إلغاء</button>
+                <button class="btn btn-primary" id="submitSignup">إنشاء حساب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Group Modal -->
+    <div class="modal-overlay" id="createGroupModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>إنشاء مجموعة بحثية</h3>
+                <button class="btn btn-primary" id="closeCreateGroupModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="groupName">اسم المجموعة</label>
+                    <input type="text" id="groupName" placeholder="أدخل اسم المجموعة">
+                </div>
+                <div class="form-group">
+                    <label for="groupDescription">وصف المجموعة</label>
+                    <input type="text" id="groupDescription" placeholder="وصف مختصر للمجموعة">
+                </div>
+                <div class="form-group">
+                    <label for="groupPrivacy">نوع المجموعة</label>
+                    <select id="groupPrivacy">
+                        <option value="public">عامة (يمكن للجميع الانضمام)</option>
+                        <option value="private">خاصة (بالدعوة فقط)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="cancelCreateGroup" style="background: #f1f3f4; color: #5f6368;">إلغاء</button>
+                <button class="btn btn-primary" id="submitCreateGroup">إنشاء المجموعة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // قاعدة بيانات APIs
+        const DATABASE_APIS = {
+            crossref: {
+                name: "Crossref",
+                logo: "📚",
+                url: "https://api.crossref.org/works",
+                params: {
+                    query: "query",
+                    rows: "rows",
+                    sort: "sort",
+                    order: "order",
+                    filter: "filter"
+                }
+            },
+            arxiv: {
+                name: "arXiv",
+                logo: "⚛️",
+                url: "http://export.arxiv.org/api/query",
+                params: {
+                    query: "search_query",
+                    rows: "max_results",
+                    sort: "sortBy",
+                    order: "sortOrder"
+                }
+            },
+            pubmed: {
+                name: "PubMed",
+                logo: "🏥",
+                url: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                params: {
+                    query: "term",
+                    rows: "retmax"
+                }
+            },
+            doaj: {
+                name: "DOAJ",
+                logo: "📖",
+                url: "https://doaj.org/api/v2/search/articles/",
+                params: {
+                    query: "title",
+                    rows: "pageSize"
+                }
+            }
+        };
+
+        // البحث المقترح
+        const SEARCH_SUGGESTIONS = [
+            "machine learning healthcare",
+            "الذكاء الاصطناعي في الطب",
+            "blockchain technology applications",
+            "renewable energy sustainability",
+            "data privacy regulations",
+            "quantum computing advances",
+            "climate change mitigation",
+            "cybersecurity threats 2023",
+            "internet of things security",
+            "augmented reality education"
+        ];
+
+        // نظام التخزين المؤقت
+        const searchCache = new Map();
+        const CACHE_DURATION = 5 * 60 * 1000; // 5 دقائق
+
+        // نظام الذكاء الاصطناعي والتوصيات
+        const intelligentRecommender = {
+            userProfile: JSON.parse(localStorage.getItem('userProfile')) || {},
+            
+            trackUserBehavior(paperId, action, duration = 0) {
+                if (!this.userProfile.interactions) this.userProfile.interactions = [];
+                
+                this.userProfile.interactions.push({
+                    paperId,
+                    action,
+                    duration,
+                    timestamp: new Date().toISOString()
+                });
+                
+                this.updateUserPreferences();
+                localStorage.setItem('userProfile', JSON.stringify(this.userProfile));
+            },
+            
+            updateUserPreferences() {
+                const interactions = this.userProfile.interactions || [];
+                const preferences = {
+                    topics: this.extractPreferredTopics(interactions),
+                    authors: this.extractPreferredAuthors(interactions),
+                    journals: this.extractPreferredJournals(interactions),
+                    publicationYears: this.extractPreferredYears(interactions)
+                };
+                
+                this.userProfile.preferences = preferences;
+            },
+            
+            getPersonalizedRecommendations(searchResults) {
+                if (!this.userProfile.preferences || !currentState.user) return searchResults;
+                
+                return searchResults.map(paper => ({
+                    ...paper,
+                    personalizationScore: this.calculatePersonalizationScore(paper),
+                    similarPapers: this.findSimilarPapers(paper, searchResults)
+                })).sort((a, b) => b.personalizationScore - a.personalizationScore);
+            },
+            
+            calculatePersonalizationScore(paper) {
+                let score = 0;
+                const prefs = this.userProfile.preferences;
+                
+                if (prefs.topics && paper.keywords) {
+                    const commonTopics = paper.keywords.filter(kw => 
+                        prefs.topics.some(topic => 
+                            kw.toLowerCase().includes(topic.toLowerCase())
+                        )
+                    ).length;
+                    score += commonTopics * 20;
+                }
+                
+                if (prefs.authors && paper.author) {
+                    const authorMatch = prefs.authors.some(prefAuthor =>
+                        paper.author.toLowerCase().includes(prefAuthor.toLowerCase())
+                    );
+                    if (authorMatch) score += 30;
+                }
+                
+                if (prefs.journals && paper.journal) {
+                    const journalMatch = prefs.journals.some(prefJournal =>
+                        paper.journal.toLowerCase().includes(prefJournal.toLowerCase())
+                    );
+                    if (journalMatch) score += 25;
+                }
+                
+                return Math.min(score, 100);
+            },
+            
+            extractPreferredTopics(interactions) {
+                // محاكاة استخراج المواضيع المفضلة
+                return ['machine learning', 'artificial intelligence', 'data science'];
+            },
+            
+            extractPreferredAuthors(interactions) {
+                // محاكاة استخراج المؤلفين المفضلين
+                return ['John Smith', 'Jane Doe'];
+            },
+            
+            extractPreferredJournals(interactions) {
+                // محاكاة استخراج المجلات المفضلة
+                return ['Nature', 'Science', 'IEEE'];
+            },
+            
+            extractPreferredYears(interactions) {
+                // محاكاة استخراج السنوات المفضلة
+                return [2020, 2021, 2022, 2023];
+            },
+            
+            findSimilarPapers(paper, searchResults) {
+                return searchResults
+                    .filter(p => p.id !== paper.id)
+                    .slice(0, 3)
+                    .map(p => ({
+                        id: p.id,
+                        title: p.title,
+                        similarity: Math.random() * 100
+                    }));
+            }
+        };
+
+        // البحث الدلالي
+        const semanticSearch = {
+            expandQuery(query) {
+                const synonyms = {
+                    'ai': ['artificial intelligence', 'machine intelligence', 'cognitive computing'],
+                    'ml': ['machine learning', 'deep learning', 'neural networks'],
+                    'nlp': ['natural language processing', 'text mining', 'computational linguistics'],
+                    'cv': ['computer vision', 'image processing', 'pattern recognition']
+                };
+                
+                let expandedQuery = query;
+                
+                Object.keys(synonyms).forEach(term => {
+                    if (query.toLowerCase().includes(term)) {
+                        synonyms[term].forEach(synonym => {
+                            expandedQuery += ` OR "${synonym}"`;
+                        });
+                    }
+                });
+                
+                return expandedQuery;
+            },
+            
+            async enhanceWithNLP(query) {
+                const entities = this.extractEntities(query);
+                const concepts = this.extractConcepts(query);
+                const intent = this.classifySearchIntent(query);
+                
+                return {
+                    originalQuery: query,
+                    enhancedQuery: this.expandQuery(query),
+                    entities,
+                    concepts,
+                    intent,
+                    confidence: this.calculateConfidence(query)
+                };
+            },
+            
+            extractEntities(query) {
+                const entities = [];
+                if (query.match(/\b(doctor|professor|dr\.)\s+([a-z]+)/i)) {
+                    entities.push({ type: 'PERSON', value: query.match(/\b(doctor|professor|dr\.)\s+([a-z]+)/i)[2] });
+                }
+                return entities;
+            },
+            
+            extractConcepts(query) {
+                return query.split(' ').filter(word => word.length > 3);
+            },
+            
+            classifySearchIntent(query) {
+                const lowerQuery = query.toLowerCase();
+                
+                if (lowerQuery.includes('how to') || lowerQuery.includes('tutorial')) {
+                    return 'TUTORIAL';
+                } else if (lowerQuery.includes('review') || lowerQuery.includes('survey')) {
+                    return 'REVIEW';
+                } else if (lowerQuery.includes('compare') || lowerQuery.includes('vs')) {
+                    return 'COMPARISON';
+                } else if (lowerQuery.includes('latest') || lowerQuery.includes('recent')) {
+                    return 'RECENT';
+                } else if (lowerQuery.match(/\b(\d{4})\b/)) {
+                    return 'TIME_SPECIFIC';
+                } else {
+                    return 'GENERAL';
+                }
+            },
+            
+            calculateConfidence(query) {
+                return Math.min(query.length * 5, 100);
+            }
+        };
+
+        // نظام التحليلات
+        const enhancedAnalytics = {
+            searches: JSON.parse(localStorage.getItem('searchAnalytics')) || [],
+            
+            trackSearch(query, database, resultsCount, searchTime, success = true) {
+                const searchData = {
+                    query,
+                    database,
+                    resultsCount,
+                    searchTime,
+                    success,
+                    timestamp: new Date().toISOString()
+                };
+                
+                this.searches.push(searchData);
+                if (this.searches.length > 1000) this.searches.shift();
+                localStorage.setItem('searchAnalytics', JSON.stringify(this.searches));
+            },
+            
+            getPopularSearches(limit = 5) {
+                const searchCounts = {};
+                this.searches.forEach(search => {
+                    if (search.success) {
+                        const key = search.query.toLowerCase().trim();
+                        searchCounts[key] = (searchCounts[key] || 0) + 1;
+                    }
+                });
+                
+                return Object.entries(searchCounts)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, limit)
+                    .map(([query, count]) => ({ query, count }));
+            },
+            
+            getDatabasePerformance() {
+                const dbStats = {};
+                
+                this.searches.forEach(search => {
+                    const db = search.database;
+                    if (!dbStats[db]) {
+                        dbStats[db] = { count: 0, totalTime: 0, totalResults: 0 };
+                    }
+                    dbStats[db].count++;
+                    dbStats[db].totalTime += search.searchTime;
+                    dbStats[db].totalResults += search.resultsCount;
+                });
+                
+                return Object.keys(dbStats).map(db => ({
+                    database: db,
+                    avgTime: dbStats[db].count > 0 ? dbStats[db].totalTime / dbStats[db].count : 0,
+                    avgResults: dbStats[db].count > 0 ? dbStats[db].totalResults / dbStats[db].count : 0,
+                    usage: dbStats[db].count
+                }));
+            },
+            
+            showAnalytics() {
+                const popularSearches = this.getPopularSearches();
+                const dbPerformance = this.getDatabasePerformance();
+                
+                this.updateAnalyticsUI(popularSearches, dbPerformance);
+                document.getElementById('analyticsPanel').style.display = 'block';
+            },
+            
+            updateAnalyticsUI(popularSearches, dbPerformance) {
+                const popularContainer = document.getElementById('popularSearches');
+                popularContainer.innerHTML = popularSearches
+                    .map(item => `
+                        <div class="popular-search-item">
+                            ${item.query} <span style="opacity: 0.7;">(${item.count})</span>
+                        </div>
+                    `).join('');
+                    
+                const dbContainer = document.getElementById('databasePerformance');
+                dbContainer.innerHTML = dbPerformance
+                    .map(db => `
+                        <div style="margin-bottom: 10px; padding: 10px; background: var(--secondary-color); border-radius: 8px;">
+                            <strong>${db.database}</strong><br>
+                            الاستخدام: ${db.usage} بحث | متوسط الوقت: ${db.avgTime.toFixed(2)}s | متوسط النتائج: ${db.avgResults.toFixed(1)}
+                        </div>
+                    `).join('');
+                    
+                document.getElementById('totalSearches').textContent = this.searches.length;
+                const avgTime = this.searches.length > 0 ? 
+                    (this.searches.reduce((sum, s) => sum + s.searchTime, 0) / this.searches.length).toFixed(2) : 0;
+                document.getElementById('avgSearchTime').textContent = avgTime + 's';
+                
+                const successRate = this.searches.length > 0 ? 
+                    (this.searches.filter(s => s.success).length / this.searches.length * 100).toFixed(1) : 100;
+                document.getElementById('successRate').textContent = successRate + '%';
+            }
+        };
+
+        // النظام التعاوني
+        const researchGroups = {
+            groups: JSON.parse(localStorage.getItem('researchGroups')) || [],
+            
+            createGroup(name, description, isPublic = false) {
+                const group = {
+                    id: this.generateId(),
+                    name,
+                    description,
+                    isPublic,
+                    createdBy: currentState.user?.email,
+                    createdAt: new Date().toISOString(),
+                    members: [currentState.user?.email],
+                    sharedPapers: [],
+                    discussions: []
+                };
+                
+                this.groups.push(group);
+                this.saveGroups();
+                return group;
+            },
+            
+            generateId() {
+                return 'group_' + Math.random().toString(36).substr(2, 9);
+            },
+            
+            joinGroup(groupId) {
+                const group = this.groups.find(g => g.id === groupId);
+                if (group && currentState.user) {
+                    if (!group.members.includes(currentState.user.email)) {
+                        group.members.push(currentState.user.email);
+                        this.saveGroups();
+                    }
+                }
+            },
+            
+            sharePaper(groupId, paper) {
+                const group = this.groups.find(g => g.id === groupId);
+                if (group) {
+                    group.sharedPapers.push({
+                        ...paper,
+                        sharedBy: currentState.user?.email,
+                        sharedAt: new Date().toISOString(),
+                        comments: []
+                    });
+                    this.saveGroups();
+                }
+            },
+            
+            addComment(groupId, paperId, comment) {
+                const group = this.groups.find(g => g.id === groupId);
+                if (group) {
+                    const paper = group.sharedPapers.find(p => p.id === paperId);
+                    if (paper) {
+                        paper.comments.push({
+                            user: currentState.user?.email,
+                            comment,
+                            timestamp: new Date().toISOString()
+                        });
+                        this.saveGroups();
+                    }
+                }
+            },
+            
+            saveGroups() {
+                localStorage.setItem('researchGroups', JSON.stringify(this.groups));
+            },
+            
+            getUserGroups() {
+                if (!currentState.user) return [];
+                return this.groups.filter(group => 
+                    group.members.includes(currentState.user.email)
+                );
+            }
+        };
+
+        // نظام التصور البصري
+        const interactiveDashboard = {
+            generateResearchMap(papers) {
+                const nodes = papers.map(paper => ({
+                    id: paper.id,
+                    label: paper.title.substring(0, 30) + '...',
+                    group: this.categorizePaper(paper),
+                    value: paper.citations || 1
+                }));
+                
+                const links = this.findPaperRelationships(papers);
+                
+                return { nodes, links };
+            },
+            
+            categorizePaper(paper) {
+                const categories = {
+                    'AI': ['artificial intelligence', 'machine learning', 'neural network'],
+                    'CS': ['computer science', 'algorithm', 'programming'],
+                    'Medicine': ['medical', 'healthcare', 'clinical', 'treatment'],
+                    'Engineering': ['engineering', 'system', 'design'],
+                    'Biology': ['biology', 'genetic', 'molecular']
+                };
+                
+                const text = (paper.title + ' ' + paper.abstract + ' ' + (paper.keywords || []).join(' ')).toLowerCase();
+                
+                for (const [category, keywords] of Object.entries(categories)) {
+                    if (keywords.some(keyword => text.includes(keyword))) {
+                        return category;
+                    }
+                }
+                
+                return 'Other';
+            },
+            
+            findPaperRelationships(papers) {
+                // محاكاة إيجاد العلاقات بين الأوراق
+                return papers.slice(0, 5).map((paper, index) => ({
+                    source: paper.id,
+                    target: papers[(index + 1) % papers.length].id,
+                    value: 1
+                }));
+            },
+            
+            generateTimeline(papers) {
+                return papers
+                    .filter(paper => paper.year)
+                    .sort((a, b) => a.year - b.year)
+                    .map(paper => ({
+                        year: paper.year,
+                        count: 1,
+                        papers: [paper]
+                    }))
+                    .reduce((acc, curr) => {
+                        const existing = acc.find(item => item.year === curr.year);
+                        if (existing) {
+                            existing.count++;
+                            existing.papers.push(curr.papers[0]);
+                        } else {
+                            acc.push(curr);
+                        }
+                        return acc;
+                    }, []);
+            }
+        };
+
+        // نظام الأمان
+        const securityEnhancements = {
+            implementRateLimiting() {
+                const searchAttempts = JSON.parse(localStorage.getItem('searchAttempts') || '{}');
+                const userKey = currentState.user?.email || 'anonymous';
+                const now = Date.now();
+                
+                Object.keys(searchAttempts).forEach(key => {
+                    if (now - searchAttempts[key] > 60000) {
+                        delete searchAttempts[key];
+                    }
+                });
+                
+                const userAttempts = Object.values(searchAttempts).filter(
+                    timestamp => timestamp > now - 60000
+                ).length;
+                
+                if (userAttempts > 30) {
+                    throw new Error('تم تجاوز الحد المسموح للبحث. الرجاء المحاولة لاحقاً.');
+                }
+                
+                searchAttempts[`${userKey}_${now}`] = now;
+                localStorage.setItem('searchAttempts', JSON.stringify(searchAttempts));
+            },
+            
+            sanitizeInput(input) {
+                return input
+                    .replace(/[<>]/g, '')
+                    .replace(/script/gi, '')
+                    .replace(/on\w+=/gi, '')
+                    .substring(0, 500);
+            }
+        };
+
+        // نظام الذكاء الاصطناعي المحسن
+        const AIEnhancements = {
+            async enhanceSearchExperience(query, results) {
+                const semanticAnalysis = await semanticSearch.enhanceWithNLP(query);
+                const personalizedResults = intelligentRecommender.getPersonalizedRecommendations(results);
+                const researchMap = interactiveDashboard.generateResearchMap(personalizedResults);
+                
+                return {
+                    results: personalizedResults,
+                    analysis: semanticAnalysis,
+                    visualization: researchMap,
+                    suggestions: this.generateSearchSuggestions(semanticAnalysis)
+                };
+            },
+            
+            generateSearchSuggestions(analysis) {
+                const suggestions = [];
+                
+                if (analysis.intent === 'TUTORIAL') {
+                    suggestions.push('جرب إضافة "survey" أو "comprehensive review" للحصول على مراجعات شاملة');
+                } else if (analysis.intent === 'COMPARISON') {
+                    suggestions.push('ابحث عن "benchmark study" أو "performance analysis" لمقارنات أدق');
+                } else if (analysis.entities.length > 0) {
+                    suggestions.push(`ركز البحث حول ${analysis.entities.map(e => e.value).join('، ')}`);
+                }
+                
+                return suggestions;
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // عناصر DOM
+            const elements = {
+                searchInput: document.getElementById('searchInput'),
+                searchButton: document.getElementById('searchButton'),
+                searchSuggestions: document.getElementById('searchSuggestions'),
+                filtersToggle: document.getElementById('filtersToggle'),
+                filtersPanel: document.getElementById('filtersPanel'),
+                advancedSearchBtn: document.getElementById('advancedSearchBtn'),
+                advancedPanel: document.getElementById('advancedPanel'),
+                applyAdvancedBtn: document.getElementById('applyAdvancedBtn'),
+                resetAdvancedBtn: document.getElementById('resetAdvancedBtn'),
+                analyticsBtn: document.getElementById('analyticsBtn'),
+                analyticsPanel: document.getElementById('analyticsPanel'),
+                closeAnalytics: document.getElementById('closeAnalytics'),
+                collaborationBtn: document.getElementById('collaborationBtn'),
+                collaborationPanel: document.getElementById('collaborationPanel'),
+                closeCollaboration: document.getElementById('closeCollaboration'),
+                createGroupBtn: document.getElementById('createGroupBtn'),
+                resultsSection: document.getElementById('resultsSection'),
+                resultsList: document.getElementById('resultsList'),
+                resultsCount: document.getElementById('resultsCount'),
+                searchTime: document.getElementById('searchTime'),
+                searchStatus: document.getElementById('searchStatus'),
+                loading: document.getElementById('loading'),
+                exportResults: document.getElementById('exportResults'),
+                saveResults: document.getElementById('saveResults'),
+                saveSearchBtn: document.getElementById('saveSearchBtn'),
+                themeToggle: document.getElementById('themeToggle'),
+                progressBar: document.getElementById('progressBar'),
+                progress: document.getElementById('progress'),
+                currentDatabaseLogo: document.getElementById('currentDatabaseLogo'),
+                currentDatabaseName: document.getElementById('currentDatabaseName'),
+                // عناصر المصادقة
+                loginBtn: document.getElementById('loginBtn'),
+                signupBtn: document.getElementById('signupBtn'),
+                loginModal: document.getElementById('loginModal'),
+                signupModal: document.getElementById('signupModal'),
+                closeLoginModal: document.getElementById('closeLoginModal'),
+                closeSignupModal: document.getElementById('closeSignupModal'),
+                cancelLogin: document.getElementById('cancelLogin'),
+                cancelSignup: document.getElementById('cancelSignup'),
+                submitLogin: document.getElementById('submitLogin'),
+                submitSignup: document.getElementById('submitSignup'),
+                // عناصر المجموعات
+                createGroupModal: document.getElementById('createGroupModal'),
+                closeCreateGroupModal: document.getElementById('closeCreateGroupModal'),
+                cancelCreateGroup: document.getElementById('cancelCreateGroup'),
+                submitCreateGroup: document.getElementById('submitCreateGroup'),
+                groupsList: document.getElementById('groupsList')
+            };
+
+            // حالة التطبيق
+            let currentState = {
+                darkMode: false,
+                currentDatabase: 'crossref',
+                searchResults: [],
+                currentSearch: '',
+                searchHistory: JSON.parse(localStorage.getItem('searchHistory')) || [],
+                user: JSON.parse(localStorage.getItem('user')) || null
+            };
+
+            // تهيئة الأحداث
+            initEvents();
+
+            function initEvents() {
+                // أحداث البحث
+                elements.searchButton.addEventListener('click', performSearch);
+                elements.searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') performSearch();
+                });
+
+                // البحث أثناء الكتابة (للاقتراحات)
+                elements.searchInput.addEventListener('input', handleSearchInput);
+
+                // إخفاء الاقتراحات عند النقر خارجها
+                document.addEventListener('click', (e) => {
+                    if (!elements.searchSuggestions.contains(e.target) && e.target !== elements.searchInput) {
+                        elements.searchSuggestions.style.display = 'none';
+                    }
+                });
+
+                // أحداث الواجهة
+                elements.filtersToggle.addEventListener('click', toggleFilters);
+                elements.advancedSearchBtn.addEventListener('click', toggleAdvancedSearch);
+                elements.applyAdvancedBtn.addEventListener('click', applyAdvancedSearch);
+                elements.resetAdvancedBtn.addEventListener('click', resetAdvancedSearch);
+                elements.analyticsBtn.addEventListener('click', () => enhancedAnalytics.showAnalytics());
+                elements.closeAnalytics.addEventListener('click', () => elements.analyticsPanel.style.display = 'none');
+                elements.collaborationBtn.addEventListener('click', toggleCollaboration);
+                elements.closeCollaboration.addEventListener('click', () => elements.collaborationPanel.style.display = 'none');
+                elements.createGroupBtn.addEventListener('click', showCreateGroupModal);
+                elements.exportResults.addEventListener('click', exportResults);
+                elements.saveResults.addEventListener('click', saveResults);
+                elements.saveSearchBtn.addEventListener('click', saveSearch);
+                elements.themeToggle.addEventListener('click', toggleDarkMode);
+
+                // أحداث المصادقة
+                elements.loginBtn.addEventListener('click', () => elements.loginModal.style.display = 'flex');
+                elements.signupBtn.addEventListener('click', () => elements.signupModal.style.display = 'flex');
+                elements.closeLoginModal.addEventListener('click', () => elements.loginModal.style.display = 'none');
+                elements.closeSignupModal.addEventListener('click', () => elements.signupModal.style.display = 'none');
+                elements.cancelLogin.addEventListener('click', () => elements.loginModal.style.display = 'none');
+                elements.cancelSignup.addEventListener('click', () => elements.signupModal.style.display = 'none');
+                elements.submitLogin.addEventListener('click', handleLogin);
+                elements.submitSignup.addEventListener('click', handleSignup);
+
+                // أحداث المجموعات
+                elements.closeCreateGroupModal.addEventListener('click', () => elements.createGroupModal.style.display = 'none');
+                elements.cancelCreateGroup.addEventListener('click', () => elements.createGroupModal.style.display = 'none');
+                elements.submitCreateGroup.addEventListener('click', handleCreateGroup);
+
+                // أحداث قاعدة البيانات
+                document.querySelectorAll('.database-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.database-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        
+                        currentState.currentDatabase = btn.getAttribute('data-database');
+                        updateDatabaseInfo();
+                        
+                        if (currentState.currentSearch) {
+                            performSearch();
+                        }
+                    });
+                });
+
+                // البحث التلقائي عند تغيير الفلاتر
+                document.getElementById('sortBy').addEventListener('change', reSearchWithFilters);
+                document.getElementById('timeRange').addEventListener('change', reSearchWithFilters);
+                document.getElementById('contentType').addEventListener('change', reSearchWithFilters);
+            }
+
+            function toggleAdvancedSearch() {
+                elements.advancedPanel.classList.toggle('active');
+                elements.advancedSearchBtn.classList.toggle('active');
+                
+                if (elements.filtersPanel.classList.contains('active')) {
+                    elements.filtersPanel.classList.remove('active');
+                    elements.filtersToggle.classList.remove('active');
+                }
+                
+                if (elements.advancedPanel.classList.contains('active')) {
+                    elements.advancedSearchBtn.innerHTML = '<i class="fas fa-times"></i> إغلاق المتقدم';
+                } else {
+                    elements.advancedSearchBtn.innerHTML = '<i class="fas fa-cog"></i> متقدم';
+                }
+            }
+
+            function toggleCollaboration() {
+                elements.collaborationPanel.classList.toggle('active');
+                elements.collaborationBtn.classList.toggle('active');
+                
+                if (elements.collaborationPanel.classList.contains('active')) {
+                    loadUserGroups();
+                    elements.collaborationBtn.innerHTML = '<i class="fas fa-times"></i> إغلاق المجموعات';
+                } else {
+                    elements.collaborationBtn.innerHTML = '<i class="fas fa-users"></i> مجموعات';
+                }
+            }
+
+            function loadUserGroups() {
+                const userGroups = researchGroups.getUserGroups();
+                const groupsList = document.getElementById('groupsList');
+                
+                if (userGroups.length === 0) {
+                    groupsList.innerHTML = '<p>لا توجد مجموعات حالياً. أنشئ مجموعة جديدة للبدء!</p>';
+                    return;
+                }
+                
+                groupsList.innerHTML = userGroups.map(group => `
+                    <div class="group-item">
+                        <h4>${group.name}</h4>
+                        <p>${group.description}</p>
+                        <div class="group-meta">
+                            <span>${group.members.length} عضو</span>
+                            <span>${group.sharedPapers.length} ورقة مشتركة</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="shareCurrentSearch('${group.id}')">
+                            <i class="fas fa-share"></i> مشاركة البحث الحالي
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            function showCreateGroupModal() {
+                elements.createGroupModal.style.display = 'flex';
+            }
+
+            function handleCreateGroup() {
+                const name = document.getElementById('groupName').value;
+                const description = document.getElementById('groupDescription').value;
+                const privacy = document.getElementById('groupPrivacy').value;
+                
+                if (!name || !description) {
+                    showStatus('يرجى ملء جميع الحقول', 'error');
+                    return;
+                }
+                
+                researchGroups.createGroup(name, description, privacy === 'public');
+                elements.createGroupModal.style.display = 'none';
+                showStatus('تم إنشاء المجموعة بنجاح!', 'success');
+                loadUserGroups();
+            }
+
+            function applyAdvancedSearch() {
+                const author = document.getElementById('authorSearch').value;
+                const journal = document.getElementById('journalSearch').value;
+                const yearFrom = document.getElementById('yearFrom').value;
+                const yearTo = document.getElementById('yearTo').value;
+                const language = document.getElementById('languageSelect').value;
+                const accessType = document.getElementById('accessType').value;
+                
+                let message = 'تم تطبيق معايير البحث المتقدم:';
+                if (author) message += ` المؤلف: ${author}`;
+                if (journal) message += ` المجلة: ${journal}`;
+                if (yearFrom || yearTo) message += ` النطاق الزمني: ${yearFrom || 'بداية'} - ${yearTo || 'نهاية'}`;
+                if (language !== 'all') message += ` اللغة: ${document.getElementById('languageSelect').options[document.getElementById('languageSelect').selectedIndex].text}`;
+                if (accessType !== 'all') message += ` نوع الوصول: ${accessType === 'open' ? 'مفتوح المصدر' : 'يتطلب اشتراك'}`;
+                
+                showStatus(message, 'success');
+                
+                toggleAdvancedSearch();
+                
+                if (elements.searchInput.value.trim()) {
+                    performSearch();
+                }
+            }
+
+            function resetAdvancedSearch() {
+                document.getElementById('authorSearch').value = '';
+                document.getElementById('journalSearch').value = '';
+                document.getElementById('yearFrom').value = '';
+                document.getElementById('yearTo').value = '';
+                document.getElementById('languageSelect').value = 'all';
+                document.getElementById('accessType').value = 'all';
+                
+                showStatus('تم إعادة تعيين معايير البحث المتقدم', 'info');
+            }
+
+            function handleSearchInput() {
+                const query = elements.searchInput.value.trim();
+                
+                if (query.length > 2) {
+                    showSearchSuggestions(query);
+                } else {
+                    elements.searchSuggestions.style.display = 'none';
+                }
+            }
+
+            function showSearchSuggestions(query) {
+                const filteredSuggestions = SEARCH_SUGGESTIONS.filter(suggestion => 
+                    suggestion.toLowerCase().includes(query.toLowerCase())
+                );
+                
+                if (filteredSuggestions.length > 0) {
+                    elements.searchSuggestions.innerHTML = '';
+                    
+                    filteredSuggestions.forEach(suggestion => {
+                        const div = document.createElement('div');
+                        div.className = 'suggestion-item';
+                        div.textContent = suggestion;
+                        div.addEventListener('click', () => {
+                            elements.searchInput.value = suggestion;
+                            elements.searchSuggestions.style.display = 'none';
+                            performSearch();
+                        });
+                        elements.searchSuggestions.appendChild(div);
+                    });
+                    
+                    elements.searchSuggestions.style.display = 'block';
+                } else {
+                    elements.searchSuggestions.style.display = 'none';
+                }
+            }
+
+            function updateDatabaseInfo() {
+                const db = DATABASE_APIS[currentState.currentDatabase];
+                elements.currentDatabaseLogo.textContent = db.logo;
+                elements.currentDatabaseName.textContent = db.name;
+            }
+
+            // نظام التخزين المؤقت المحسن
+            function getCachedResults(query, database) {
+                const key = `${database}:${query.toLowerCase().trim()}`;
+                const cached = searchCache.get(key);
+                
+                if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
+                    return cached.results;
+                }
+                return null;
+            }
+
+            function setCachedResults(query, database, results) {
+                const key = `${database}:${query.toLowerCase().trim()}`;
+                searchCache.set(key, {
+                    results,
+                    timestamp: Date.now()
+                });
+            }
+
+            async function performSearch() {
+                try {
+                    securityEnhancements.implementRateLimiting();
+                    
+                    const query = elements.searchInput.value.trim();
+                    const sanitizedQuery = securityEnhancements.sanitizeInput(query);
+                    
+                    if (!sanitizedQuery) {
+                        showStatus('الرجاء إدخال كلمات البحث', 'error');
+                        return;
+                    }
+
+                    // التحقق من التخزين المؤقت أولاً
+                    const cached = getCachedResults(sanitizedQuery, currentState.currentDatabase);
+                    if (cached) {
+                        showStatus('عرض النتائج من الذاكرة المؤقتة', 'info');
+                        const enhancedResults = await AIEnhancements.enhanceSearchExperience(sanitizedQuery, cached);
+                        displayEnhancedResults(enhancedResults);
+                        updateSearchStats(cached.length, 0.1);
+                        return;
+                    }
+
+                    addToSearchHistory(sanitizedQuery);
+                    
+                    currentState.currentSearch = sanitizedQuery;
+                    showLoading();
+                    const startTime = performance.now();
+
+                    const results = await searchInDatabase(sanitizedQuery);
+                    const enhancedResults = await AIEnhancements.enhanceSearchExperience(sanitizedQuery, results);
+                    
+                    displayEnhancedResults(enhancedResults);
+                    
+                    const endTime = performance.now();
+                    const searchDuration = ((endTime - startTime) / 1000).toFixed(2);
+                    
+                    setCachedResults(sanitizedQuery, currentState.currentDatabase, results);
+                    
+                    updateSearchStats(results.length, searchDuration);
+                    enhancedAnalytics.trackSearch(sanitizedQuery, currentState.currentDatabase, results.length, searchDuration, true);
+                    hideLoading();
+                    
+                } catch (error) {
+                    console.error('Search error:', error);
+                    const endTime = performance.now();
+                    const searchDuration = ((endTime - startTime) / 1000).toFixed(2);
+                    enhancedAnalytics.trackSearch(sanitizedQuery, currentState.currentDatabase, 0, searchDuration, false);
+                    showStatus(error.message || 'حدث خطأ أثناء البحث. الرجاء المحاولة مرة أخرى.', 'error');
+                    hideLoading();
+                }
+            }
+
+            function displayEnhancedResults(enhancedResults) {
+                displayResults(enhancedResults.results);
+                showSearchInsights(enhancedResults.analysis);
+                showAISuggestions(enhancedResults.suggestions);
+            }
+
+            function showSearchInsights(analysis) {
+                const insightsHTML = `
+                    <div class="search-insights">
+                        <h4>تحليل البحث:</h4>
+                        <p>نوع البحث: ${getIntentText(analysis.intent)}</p>
+                        <p>ثقة التحليل: ${analysis.confidence}%</p>
+                        ${analysis.entities.length > 0 ? 
+                            `<p>الكيانات المحددة: ${analysis.entities.map(e => e.value).join(', ')}</p>` : ''}
+                    </div>
+                `;
+                
+                if (document.querySelector('.search-insights')) {
+                    document.querySelector('.search-insights').remove();
+                }
+                elements.resultsList.insertAdjacentHTML('beforebegin', insightsHTML);
+            }
+
+            function showAISuggestions(suggestions) {
+                if (suggestions.length === 0) return;
+                
+                const suggestionsHTML = `
+                    <div class="ai-suggestions">
+                        <h4>اقتراحات الذكاء الاصطناعي:</h4>
+                        <ul>
+                            ${suggestions.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+                
+                if (document.querySelector('.ai-suggestions')) {
+                    document.querySelector('.ai-suggestions').remove();
+                }
+                elements.resultsList.insertAdjacentHTML('beforebegin', suggestionsHTML);
+            }
+
+            function getIntentText(intent) {
+                const intentMap = {
+                    'TUTORIAL': 'تعليمي',
+                    'REVIEW': 'مراجعة',
+                    'COMPARISON': 'مقارنة',
+                    'RECENT': 'حديث',
+                    'TIME_SPECIFIC': 'محدد زمنياً',
+                    'GENERAL': 'عام'
+                };
+                
+                return intentMap[intent] || 'عام';
+            }
+
+            function addToSearchHistory(query) {
+                const index = currentState.searchHistory.indexOf(query);
+                if (index !== -1) {
+                    currentState.searchHistory.splice(index, 1);
+                }
+                
+                currentState.searchHistory.unshift(query);
+                
+                if (currentState.searchHistory.length > 10) {
+                    currentState.searchHistory.pop();
+                }
+                
+                localStorage.setItem('searchHistory', JSON.stringify(currentState.searchHistory));
+            }
+
+            async function searchInDatabase(query) {
+                const db = DATABASE_APIS[currentState.currentDatabase];
+                const searchParams = buildSearchParams(query);
+                
+                simulateProgress();
+                
+                try {
+                    let response;
+                    
+                    if (currentState.currentDatabase === 'crossref') {
+                        response = await searchCrossref(searchParams);
+                    } else if (currentState.currentDatabase === 'arxiv') {
+                        response = await searchArxiv(searchParams);
+                    } else {
+                        response = await simulateDatabaseSearch(query);
+                    }
+                    
+                    return response;
+                } catch (error) {
+                    throw new Error(`فشل البحث في ${db.name}: ${error.message}`);
+                }
+            }
+
+            function buildSearchParams(query) {
+                const sortBy = document.getElementById('sortBy').value;
+                const timeRange = document.getElementById('timeRange').value;
+                const contentType = document.getElementById('contentType').value;
+                
+                const author = document.getElementById('authorSearch').value;
+                const journal = document.getElementById('journalSearch').value;
+                const yearFrom = document.getElementById('yearFrom').value;
+                const yearTo = document.getElementById('yearTo').value;
+                
+                let params = {
+                    query: query,
+                    rows: 20
+                };
+                
+                if (currentState.currentDatabase === 'crossref') {
+                    if (sortBy === 'newest') {
+                        params.sort = 'published';
+                        params.order = 'desc';
+                    } else if (sortBy === 'oldest') {
+                        params.sort = 'published';
+                        params.order = 'asc';
+                    } else if (sortBy === 'citations') {
+                        params.sort = 'is-referenced-by-count';
+                        params.order = 'desc';
+                    }
+                    
+                    if (timeRange !== 'all') {
+                        const currentYear = new Date().getFullYear();
+                        let fromYear;
+                        
+                        switch(timeRange) {
+                            case 'year': fromYear = currentYear - 1; break;
+                            case '3years': fromYear = currentYear - 3; break;
+                            case '5years': fromYear = currentYear - 5; break;
+                        }
+                        
+                        if (fromYear) {
+                            params.filter = `from-pub-date:${fromYear}`;
+                        }
+                    }
+                    
+                    if (contentType !== 'all') {
+                        if (!params.filter) params.filter = '';
+                        else params.filter += ',';
+                        
+                        params.filter += `type:${contentType}`;
+                    }
+                    
+                    if (author) {
+                        if (!params.filter) params.filter = '';
+                        else params.filter += ',';
+                        params.filter += `author:${author}`;
+                    }
+                    
+                    if (journal) {
+                        if (!params.filter) params.filter = '';
+                        else params.filter += ',';
+                        params.filter += `container-title:${journal}`;
+                    }
+                    
+                    if (yearFrom || yearTo) {
+                        if (!params.filter) params.filter = '';
+                        else params.filter += ',';
+                        
+                        const from = yearFrom || '1000';
+                        const to = yearTo || new Date().getFullYear();
+                        params.filter += `from-pub-date:${from},until-pub-date:${to}`;
+                    }
+                }
+                
+                return params;
+            }
+
+            async function searchCrossref(params) {
+                const db = DATABASE_APIS.crossref;
+                const urlParams = new URLSearchParams();
+                
+                Object.keys(params).forEach(key => {
+                    const paramKey = db.params[key] || key;
+                    urlParams.append(paramKey, params[key]);
+                });
+                
+                const url = `${db.url}?${urlParams.toString()}`;
+                
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                return transformCrossrefResults(data);
+            }
+
+            function transformCrossrefResults(data) {
+                if (!data.message || !data.message.items) {
+                    return [];
+                }
+                
+                return data.message.items.map(item => ({
+                    id: item.DOI,
+                    title: item.title ? item.title[0] : 'بدون عنوان',
+                    author: item.author ? 
+                        item.author.map(a => `${a.given || ''} ${a.family || ''}`.trim()).join('، ') : 
+                        'مؤلف غير معروف',
+                    year: item.published ? 
+                        new Date(item.published['date-parts'][0][0]).getFullYear() : 
+                        'غير معروف',
+                    abstract: item.abstract || 'لا توجد ملخص متاح',
+                    journal: item['container-title'] ? item['container-title'][0] : 'مجلة غير معروفة',
+                    citations: item['is-referenced-by-count'] || 0,
+                    url: item.URL || `https://doi.org/${item.DOI}`,
+                    type: item.type || 'مقال',
+                    keywords: item.subject || []
+                }));
+            }
+
+            async function searchArxiv(params) {
+                const db = DATABASE_APIS.arxiv;
+                const urlParams = new URLSearchParams();
+                
+                urlParams.append(db.params.query, `all:${params.query}`);
+                urlParams.append(db.params.rows, params.rows);
+                
+                if (params.sort) {
+                    urlParams.append(db.params.sort, params.sort);
+                    urlParams.append(db.params.order, params.order);
+                }
+                
+                const url = `${db.url}?${urlParams.toString()}`;
+                
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const text = await response.text();
+                return transformArxivResults(text);
+            }
+
+            function transformArxivResults(xmlText) {
+                const results = [];
+                const entries = xmlText.split('<entry>');
+                
+                for (let i = 1; i < entries.length; i++) {
+                    const entry = entries[i];
+                    
+                    const titleMatch = entry.match(/<title[^>]*>([^<]*)<\/title>/);
+                    const summaryMatch = entry.match(/<summary[^>]*>([^<]*)<\/summary>/);
+                    const authorMatches = entry.match(/<name>([^<]*)<\/name>/g);
+                    const publishedMatch = entry.match(/<published>([^<]*)<\/published>/);
+                    const idMatch = entry.match(/<id[^>]*>([^<]*)<\/id>/);
+                    
+                    if (titleMatch) {
+                        results.push({
+                            id: idMatch ? idMatch[1] : `arxiv-${i}`,
+                            title: titleMatch[1].replace(/\[.*?\]/g, '').trim(),
+                            author: authorMatches ? 
+                                authorMatches.map(a => a.replace(/<name>|<\/name>/g, '')).join('، ') : 
+                                'مؤلف غير معروف',
+                            year: publishedMatch ? 
+                                new Date(publishedMatch[1]).getFullYear() : 
+                                'غير معروف',
+                            abstract: summaryMatch ? 
+                                summaryMatch[1].substring(0, 200) + '...' : 
+                                'لا توجد ملخص متاح',
+                            journal: 'arXiv',
+                            citations: 0,
+                            url: idMatch ? idMatch[1] : '#',
+                            type: 'ورقة بحثية',
+                            keywords: []
+                        });
+                    }
+                }
+                
+                return results;
+            }
+
+            async function simulateDatabaseSearch(query) {
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                return [
+                    {
+                        id: '1',
+                        title: `نتائج عن: ${query}`,
+                        author: 'مؤلفون مختلفون',
+                        year: '2023',
+                        abstract: 'هذه نتائج محاكاة للبحث في قاعدة البيانات.',
+                        journal: 'مجلة علمية',
+                        citations: Math.floor(Math.random() * 50),
+                        url: '#',
+                        type: 'مقال',
+                        keywords: ['بحث', 'محاكاة', 'بيانات']
+                    },
+                    {
+                        id: '2',
+                        title: `دراسة متقدمة في: ${query}`,
+                        author: 'باحثون متعددون',
+                        year: '2022',
+                        abstract: 'هذه نتيجة إضافية لمحاكاة البحث في قاعدة البيانات.',
+                        journal: 'مجلة بحثية',
+                        citations: Math.floor(Math.random() * 30),
+                        url: '#',
+                        type: 'مراجعة',
+                        keywords: ['دراسة', 'بحث', 'تحليل']
+                    }
+                ];
+            }
+
+            function simulateProgress() {
+                elements.progressBar.style.display = 'block';
+                let progress = 0;
+                
+                const interval = setInterval(() => {
+                    progress += Math.random() * 15;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(interval);
+                        
+                        setTimeout(() => {
+                            elements.progressBar.style.display = 'none';
+                        }, 500);
+                    }
+                    
+                    elements.progress.style.width = `${progress}%`;
+                }, 200);
+            }
+
+            function reSearchWithFilters() {
+                if (currentState.currentSearch) {
+                    performSearch();
+                }
+            }
+
+            function displayResults(results) {
+                elements.resultsList.innerHTML = '';
+                
+                if (results && results.length > 0) {
+                    results.forEach(result => {
+                        const resultElement = createResultElement(result);
+                        elements.resultsList.appendChild(resultElement);
+                    });
+                    elements.resultsSection.style.display = 'block';
+                    showStatus(`تم العثور على ${results.length} نتيجة`, 'success');
+                } else {
+                    elements.resultsList.innerHTML = `
+                        <div style="text-align: center; padding: 40px; color: var(--light-text);">
+                            <i class="fas fa-search" style="font-size: 48px; margin-bottom: 15px;"></i>
+                            <p>لا توجد نتائج مطابقة لبحثك</p>
+                            <p style="font-size: 14px; margin-top: 10px;">جرب استخدام كلمات بحث مختلفة أو قاعدة بيانات أخرى</p>
+                        </div>
+                    `;
+                    elements.resultsSection.style.display = 'block';
+                    showStatus('لم يتم العثور على نتائج', 'error');
+                }
+            }
+
+            function createResultElement(result) {
+                const div = document.createElement('div');
+                div.className = 'result-item';
+                div.dataset.paperId = result.id;
+                
+                const relevanceScore = calculateRelevanceScore(result);
+                let relevanceBadge = '';
+                if (relevanceScore > 70) {
+                    relevanceBadge = '<span class="relevance-badge relevance-high">عالية</span>';
+                } else if (relevanceScore > 40) {
+                    relevanceBadge = '<span class="relevance-badge relevance-medium">متوسطة</span>';
+                } else {
+                    relevanceBadge = '<span class="relevance-badge relevance-low">منخفضة</span>';
+                }
+                
+                let personalizationBadge = '';
+                if (result.personalizationScore > 50) {
+                    personalizationBadge = '<span class="personalization-badge">موصى به</span>';
+                }
+                
+                let keywordsHTML = '';
+                if (result.keywords && result.keywords.length > 0) {
+                    keywordsHTML = `
+                        <div class="result-keywords" style="margin-top: 10px;">
+                            ${result.keywords.slice(0, 3).map(keyword => 
+                                `<span style="background: var(--primary-light); padding: 3px 8px; border-radius: 12px; font-size: 12px; margin-left: 5px; color: var(--primary-color);">${keyword}</span>`
+                            ).join('')}
+                        </div>
+                    `;
+                }
+                
+                div.innerHTML = `
+                    <div class="result-title">${personalizationBadge}${relevanceBadge}${result.title}</div>
+                    <div class="result-meta">
+                        <span><i class="fas fa-user"></i> ${result.author}</span>
+                        <span><i class="fas fa-calendar"></i> ${result.year}</span>
+                        <span><i class="fas fa-quote-right"></i> ${result.citations} اقتباس</span>
+                        <span><i class="fas fa-tag"></i> ${result.type}</span>
+                        <span><i class="fas fa-book"></i> ${result.journal}</span>
+                    </div>
+                    <p>${result.abstract}</p>
+                    ${keywordsHTML}
+                    <div class="result-actions">
+                        <button class="action-btn view-paper" data-url="${result.url}">
+                            <i class="fas fa-eye"></i> معاينة
+                        </button>
+                        <button class="action-btn cite-paper">
+                            <i class="fas fa-quote-left"></i> اقتبس
+                        </button>
+                        <button class="action-btn save-paper">
+                            <i class="fas fa-bookmark"></i> حفظ
+                        </button>
+                        <button class="action-btn share-paper">
+                            <i class="fas fa-share"></i> مشاركة
+                        </button>
+                    </div>
+                `;
+                
+                const viewBtn = div.querySelector('.view-paper');
+                viewBtn.addEventListener('click', () => {
+                    window.open(result.url, '_blank');
+                    intelligentRecommender.trackUserBehavior(result.id, 'view');
+                });
+                
+                const saveBtn = div.querySelector('.save-paper');
+                saveBtn.addEventListener('click', () => {
+                    savePaper(result);
+                    intelligentRecommender.trackUserBehavior(result.id, 'save');
+                });
+                
+                const shareBtn = div.querySelector('.share-paper');
+                shareBtn.addEventListener('click', () => {
+                    showShareOptions(result);
+                });
+                
+                return div;
+            }
+
+            function showShareOptions(paper) {
+                const userGroups = researchGroups.getUserGroups();
+                if (userGroups.length === 0) {
+                    showStatus('أنشئ مجموعة أولاً لمشاركة الأوراق', 'info');
+                    return;
+                }
+                
+                const shareHTML = `
+                    <div class="share-options">
+                        <h4>مشاركة الورقة في مجموعة:</h4>
+                        ${userGroups.map(group => `
+                            <button class="btn btn-primary" onclick="researchGroups.sharePaper('${group.id}', ${JSON.stringify(paper).replace(/'/g, "\\'")}); showStatus('تم مشاركة الورقة في ${group.name}', 'success')">
+                                ${group.name}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                
+                // في تطبيق حقيقي، نعرض هذا في نافذة منبثقة
+                showStatus('اختر مجموعة للمشاركة من لوحة المجموعات', 'info');
+            }
+
+            function calculateRelevanceScore(result) {
+                let score = 0;
+                
+                if (result.citations > 100) score += 30;
+                else if (result.citations > 50) score += 20;
+                else if (result.citations > 10) score += 10;
+                
+                const prestigiousJournals = ['Nature', 'Science', 'IEEE', 'ACM', 'PubMed'];
+                if (prestigiousJournals.some(journal => 
+                    result.journal.toLowerCase().includes(journal.toLowerCase()))) {
+                    score += 20;
+                }
+                
+                const currentYear = new Date().getFullYear();
+                if (result.year >= currentYear - 2) score += 15;
+                
+                return Math.min(score, 100);
+            }
+
+            function updateSearchStats(count, duration) {
+                elements.resultsCount.textContent = `${count} نتيجة`;
+                elements.searchTime.textContent = `وقت البحث: ${duration} ثانية`;
+            }
+
+            function showStatus(message, type) {
+                elements.searchStatus.textContent = message;
+                elements.searchStatus.className = `search-status ${type}`;
+                elements.searchStatus.style.display = 'block';
+                
+                setTimeout(() => {
+                    elements.searchStatus.style.display = 'none';
+                }, 5000);
+            }
+
+            function toggleFilters() {
+                elements.filtersPanel.classList.toggle('active');
+                elements.filtersToggle.classList.toggle('active');
+                
+                if (elements.advancedPanel.classList.contains('active')) {
+                    elements.advancedPanel.classList.remove('active');
+                    elements.advancedSearchBtn.classList.remove('active');
+                    elements.advancedSearchBtn.innerHTML = '<i class="fas fa-cog"></i> متقدم';
+                }
+            }
+
+            function exportResults() {
+                if (currentState.searchResults.length === 0) {
+                    showStatus('لا توجد نتائج لتصديرها', 'error');
+                    return;
+                }
+                
+                showStatus('جاري تصدير النتائج...', 'info');
+                setTimeout(() => {
+                    showStatus('تم تصدير النتائج بنجاح', 'success');
+                }, 2000);
+            }
+
+            function saveResults() {
+                if (currentState.searchResults.length === 0) {
+                    showStatus('لا توجد نتائج لحفظها', 'error');
+                    return;
+                }
+                
+                showStatus('جاري حفظ النتائج...', 'info');
+                setTimeout(() => {
+                    showStatus('تم حفظ النتائج بنجاح', 'success');
+                }, 1500);
+            }
+
+            function saveSearch() {
+                const query = elements.searchInput.value.trim();
+                if (!query) {
+                    showStatus('لا يوجد بحث لحفظه', 'error');
+                    return;
+                }
+                
+                showStatus('تم حفظ البحث في سجل البحث', 'success');
+            }
+
+            function savePaper(paper) {
+                showStatus(`تم حفظ الورقة: ${paper.title.substring(0, 30)}...`, 'success');
+            }
+
+            function showLoading() {
+                elements.loading.style.display = 'block';
+                elements.resultsSection.style.display = 'none';
+                elements.searchStatus.style.display = 'none';
+                elements.searchSuggestions.style.display = 'none';
+            }
+
+            function hideLoading() {
+                elements.loading.style.display = 'none';
+            }
+
+            function toggleDarkMode() {
+                currentState.darkMode = !currentState.darkMode;
+                document.body.classList.toggle('dark-mode', currentState.darkMode);
+                elements.themeToggle.innerHTML = currentState.darkMode ? 
+                    '<i class="fas fa-sun"></i> الوضع النهاري' : 
+                    '<i class="fas fa-moon"></i> الوضع الليلي';
+                    
+                localStorage.setItem('darkMode', currentState.darkMode);
+            }
+
+            // وظائف المصادقة
+            function handleLogin() {
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                if (!email || !password) {
+                    showStatus('يرجى ملء جميع الحقول', 'error');
+                    return;
+                }
+                
+                showStatus('جاري تسجيل الدخول...', 'info');
+                setTimeout(() => {
+                    const user = {
+                        name: 'مستخدم',
+                        email: email,
+                        joined: new Date().toISOString()
+                    };
+                    currentState.user = user;
+                    localStorage.setItem('user', JSON.stringify(user));
+                    elements.loginModal.style.display = 'none';
+                    showStatus('تم تسجيل الدخول بنجاح!', 'success');
+                    updateAuthButtons();
+                }, 1500);
+            }
+
+            function handleSignup() {
+                const name = document.getElementById('signupName').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('signupConfirmPassword').value;
+                
+                if (!name || !email || !password || !confirmPassword) {
+                    showStatus('يرجى ملء جميع الحقول', 'error');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showStatus('كلمات المرور غير متطابقة', 'error');
+                    return;
+                }
+                
+                showStatus('جاري إنشاء الحساب...', 'info');
+                setTimeout(() => {
+                    const user = {
+                        name: name,
+                        email: email,
+                        joined: new Date().toISOString()
+                    };
+                    currentState.user = user;
+                    localStorage.setItem('user', JSON.stringify(user));
+                    elements.signupModal.style.display = 'none';
+                    showStatus('تم إنشاء الحساب بنجاح!', 'success');
+                    updateAuthButtons();
+                }, 2000);
+            }
+
+            function updateAuthButtons() {
+                if (currentState.user) {
+                    elements.loginBtn.innerHTML = `<i class="fas fa-user"></i> ${currentState.user.name}`;
+                    elements.signupBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> تسجيل الخروج';
+                    
+                    elements.signupBtn.removeEventListener('click', () => elements.signupModal.style.display = 'flex');
+                    elements.signupBtn.addEventListener('click', handleLogout);
+                } else {
+                    elements.loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> تسجيل الدخول';
+                    elements.signupBtn.innerHTML = '<i class="fas fa-user-plus"></i> فتح حساب';
+                    
+                    elements.signupBtn.removeEventListener('click', handleLogout);
+                    elements.signupBtn.addEventListener('click', () => elements.signupModal.style.display = 'flex');
+                }
+            }
+
+            function handleLogout() {
+                currentState.user = null;
+                localStorage.removeItem('user');
+                showStatus('تم تسجيل الخروج بنجاح', 'info');
+                updateAuthButtons();
+            }
+
+            // التهيئة الأولية
+            function initializeApp() {
+                const savedDarkMode = localStorage.getItem('darkMode');
+                if (savedDarkMode === 'true') {
+                    currentState.darkMode = true;
+                    document.body.classList.add('dark-mode');
+                    elements.themeToggle.innerHTML = '<i class="fas fa-sun"></i> الوضع النهاري';
+                }
+                
+                updateDatabaseInfo();
+                updateAuthButtons();
+                
+                showStatus('مرحباً بك في منصة مستقصٍ للبحث العلمي', 'info');
+            }
+
+            // جعل الدوال متاحة globally للاستخدام في الأحداث
+            window.researchGroups = researchGroups;
+            window.shareCurrentSearch = function(groupId) {
+                if (currentState.searchResults.length > 0) {
+                    researchGroups.sharePaper(groupId, {
+                        id: 'search_' + Date.now(),
+                        title: `بحث: ${currentState.currentSearch}`,
+                        results: currentState.searchResults.length,
+                        query: currentState.currentSearch,
+                        sharedAt: new Date().toISOString()
+                    });
+                    showStatus('تم مشاركة البحث في المجموعة', 'success');
+                } else {
+                    showStatus('لا توجد نتائج بحث لمشاركتها', 'error');
+                }
+            };
+
+            initializeApp();
+        });
+    </script>
+</body>
+</html>
